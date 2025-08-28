@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ridge Creek Associates - Built for Advisors. Focused on You.</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-gradient: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+            --accent-primary: #00d4ff;
+            --accent-secondary: #764ba2;
+            --text-primary: #ffffff;
+            --text-muted: rgba(255, 255, 255, 0.7);
+            --glass: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        /* Custom Cursor - Modern Trend */
+        .cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--accent-primary);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: all 0.1s ease;
+            mix-blend-mode: difference;
+        }
+
+        .cursor-follower {
+            width: 40px;
+            height: 40px;
+            background: rgba(0, 212, 255, 0.1);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transition: all 0.3s ease;
+        }
+
+        /* Glassmorphism Navigation - 2025 Trend */
+        nav {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            padding: 8px;
+            width: 90%;
+            max-width: 1200px;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .logo img {
+            height: 100px;
+            width: auto;
+            filter: brightness(1.2);
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .nav-menu a:not(.nav-cta) {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu a:not(.nav-cta)::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:not(.nav-cta):hover {
+            color: var(--text-primary);
+        }
+
+        .nav-menu a:not(.nav-cta):hover::after {
+            width: 100%;
+        }
+
+        /* Gradient Button with Glow */
+        .nav-cta {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: white;
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--accent-secondary), var(--accent-primary));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(0, 212, 255, 0.3);
+        }
+
+        .nav-cta:hover::before {
+            opacity: 1;
+        }
+
+        .nav-cta span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Hero with Animated Gradient Mesh - 2025 Trend */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 150px 20px 80px;
+            background: var(--bg-gradient);
+        }
+
+        /* Animated Gradient Orbs */
+        .gradient-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            top: 0;
+            left: 0;
+        }
+
+        .gradient-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            animation: float 20s infinite;
+        }
+
+        .orb1 {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--accent-primary), transparent);
+            top: -300px;
+            right: -200px;
+            opacity: 0.3;
+        }
+
+        .orb2 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--accent-secondary), transparent);
+            bottom: -250px;
+            left: -200px;
+            opacity: 0.3;
+            animation-delay: 10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(120deg); }
+            66% { transform: translate(-20px, 20px) rotate(240deg); }
+        }
+
+        .hero-content {
+            max-width: 900px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Bold Typography - 2025 Trend */
+        .hero h1 {
+            font-size: clamp(48px, 7vw, 88px);
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #ffffff, var(--accent-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-description {
+            font-size: 20px;
+            line-height: 1.6;
+            color: var(--text-muted);
+            margin-bottom: 50px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Interactive Button Group */
+        .button-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            padding: 18px 40px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: white;
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: 600;
+            border-radius: 60px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button::after {
+            content: '→';
+            margin-left: 10px;
+            transition: transform 0.3s ease;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 50px rgba(0, 212, 255, 0.4);
+        }
+
+        .cta-button:hover::after {
+            transform: translateX(5px);
+        }
+
+        /* Bento Grid Layout - 2025 Trend */
+        .bento-section {
+            padding: 120px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-top: 60px;
+        }
+
+        .bento-item {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 40px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bento-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent, rgba(0, 212, 255, 0.1));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .bento-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-primary);
+        }
+
+        .bento-item:hover::before {
+            opacity: 1;
+        }
+
+        .bento-large {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .bento-wide {
+            grid-column: span 2;
+        }
+
+        .bento-full {
+            grid-column: span 4;
+        }
+
+        /* Content Styles */
+        h2 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #ffffff, var(--accent-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        h3 {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .emphasis {
+            font-size: 20px;
+            font-style: italic;
+            color: var(--accent-primary);
+            margin: 30px 0;
+            line-height: 1.6;
+        }
+
+        .quote-box {
+            padding: 30px;
+            border-left: 3px solid var(--accent-primary);
+            background: rgba(0, 212, 255, 0.05);
+            border-radius: 0 12px 12px 0;
+            font-style: italic;
+            font-size: 18px;
+            margin: 30px 0;
+        }
+
+        /* Feature List with Icons */
+        .features-list {
+            list-style: none;
+            margin-top: 30px;
+        }
+
+        .features-list li {
+            padding: 15px 0;
+            display: flex;
+            align-items: center;
+            font-size: 16px;
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+        }
+
+        .features-list li:hover {
+            color: var(--text-primary);
+            transform: translateX(10px);
+        }
+
+        .features-list li::before {
+            content: '→';
+            color: var(--accent-primary);
+            font-weight: bold;
+            margin-right: 15px;
+            font-size: 20px;
+        }
+
+        /* 3D Card Effect */
+        .card-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+        }
+
+        .card-3d:hover {
+            transform: rotateY(5deg) rotateX(-5deg);
+        }
+
+        /* Footer */
+        footer {
+            padding: 80px 20px;
+            background: var(--bg-gradient);
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .bento-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .bento-large,
+            .bento-wide,
+            .bento-tall,
+            .bento-small {
+                grid-column: span 1;
+                grid-row: span 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                width: 95%;
+                border-radius: 20px;
+            }
+
+            .logo img {
+                height: 70px;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            .bento-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- No Custom Cursor -->
+
+    <!-- Glassmorphic Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <img src="NewColorAdjustments-FINAL-large.png" alt="Ridge Creek Associates">
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#who">Who We Help</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#different">Why We're Different</a></li>
+                <li><a href="#contact" class="nav-cta"><span>Start a Confidential Conversation</span></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Animated Gradient -->
+    <section class="hero">
+        <div class="gradient-bg">
+            <div class="gradient-orb orb1"></div>
+            <div class="gradient-orb orb2"></div>
+        </div>
+        <div class="hero-content">
+            <h1>Built for Advisors. Focused on You.</h1>
+            <p class="hero-description">
+                We help advisors navigate change — mergers, leadership shifts, firm policies — and find the right firm quietly, strategically, and with no pressure. You've spent years building your book of business and cultivating clients. You deserve a firm that fits you.
+            </p>
+            <div class="button-group">
+                <button class="cta-button" onclick="openScheduler()">Start a Confidential Conversation</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bento Grid Layout -->
+    <section class="bento-section">
+        <div class="bento-grid" id="who">
+            <!-- Who We Help - Full Width -->
+            <div class="bento-item bento-full">
+                <h2>Who We Help</h2>
+                <p>
+                    If you're navigating a merger, a firm acquisition, or internal changes that affect your business, you're not alone. We've helped advisors at wirehouses, RIAs, OSJs, and hybrid firms protect what matters most: their clients, their payouts, and their independence.
+                </p>
+                <p>
+                    We work best with financial advisors who are thinking ahead, even if they're not planning a move yet. Whether you're looking for more stability, more control, or simply a better fit, we'll help you make the next step with confidence.
+                </p>
+                <div class="quote-box">
+                    "The most successful moves often happen during disruption. We'll help you explore your options quietly, strategically, and without regret."
+                </div>
+            </div>
+
+            <!-- About Section - Left Half -->
+            <div class="bento-item bento-wide" id="about">
+                <h3>About Ridge Creek Associates</h3>
+                <p class="emphasis">
+                    Our process is built around the advisor's fit, stability, and long-term success, not meeting quotas for contracted firms.
+                </p>
+                <p>
+                    We're a small, family-run team that specializes in helping financial advisors make confident, forward-looking moves. We don't just match you to a seat — we help you identify the right platform, the right technology, and the right culture for your future.
+                </p>
+                <p>
+                    We specialize in every spectrum of the industry; banking, wirehouse independent, OSJ, even hybrid and full RIA's. We've helped advisors like you make high-stakes moves with care, clarity, and confidence.
+                </p>
+            </div>
+
+            <!-- Why Different - Right Half -->
+            <div class="bento-item bento-wide" id="different">
+                <h3>Why We're Different</h3>
+                <p>
+                    We don't waste your time with firms that aren't a fit. Our matrix process filters the market quickly so you only meet with the firms that check your boxes. That means fewer calls, less distraction, and more time focused on your clients.
+                </p>
+                <p>
+                    Our matrix process starts broad and, through our firm relationships, narrows to the few top matches where you'll thrive.
+                </p>
+                <ul class="features-list">
+                    <li>20+ years of experience navigating firm transitions</li>
+                    <li>100% free to you — paid by the firm, never by you</li>
+                    <li>Personalized, white-glove guidance from start to finish</li>
+                    <li>Negotiate with firms to uncover their best offer</li>
+                    <li>Maximize payouts, upfront money, and transitions</li>
+                </ul>
+            </div>
+
+            <!-- Right Fit - Full Width -->
+            <div class="bento-item bento-full">
+                <h3>We Help You Find the Right Fit — Not Just Any Firm</h3>
+                <p>
+                    With thousands of broker dealers in the U.S., we've built strong relationships with a multitude of top firms to give every advisor a true choice of final matches.
+                </p>
+                <p>
+                    We start broad, add your goals and book details, and quickly narrow to the few firms where you're most likely to thrive.
+                </p>
+                <button class="cta-button" onclick="openScheduler()" style="margin-top: 30px;">Start a Confidential Conversation</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <h3>Ready to explore your options?</h3>
+            <p style="margin: 20px 0;">
+                Start a confidential conversation today. No pressure, no obligations.
+            </p>
+            <button class="cta-button" onclick="openScheduler()">Start a Confidential Conversation</button>
+            <div style="margin-top: 60px; color: var(--text-muted); font-size: 14px;">
+                <p>© 2024 Ridge Creek Associates. All rights reserved.</p>
+                <p style="margin-top: 10px;">100% Confidential | 100% Free to You</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // No custom cursor - removed weird mouse effect
+        
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Button functionality
+        function openScheduler() {
+            alert('This would open your scheduling tool (Calendly, HubSpot, etc.)');
+        }
+
+        // Parallax on scroll
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const orbs = document.querySelectorAll('.gradient-orb');
+            
+            orbs.forEach((orb, index) => {
+                const speed = 0.5 + (index * 0.2);
+                orb.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
