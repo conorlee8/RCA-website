@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,10 +13,16 @@
         }
 
         :root {
-            --bg-dark: #0a0a0a;
-            --bg-gradient: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
-            --accent-primary: #00d4ff;
-            --accent-secondary: #764ba2;
+            --bg-dark: #0a0a0f;
+            --bg-secondary: #141420;
+            --accent-primary: #6b8cae;
+            /* Steel blue from logo */
+            --accent-secondary: #4a6a8a;
+            /* Darker steel blue */
+            --accent-warm: #d4a574;
+            /* Warm accent for sunset feel */
+            --accent-glow: #8fa7c4;
+            /* Lighter steel blue glow */
             --text-primary: #ffffff;
             --text-muted: rgba(255, 255, 255, 0.7);
             --glass: rgba(255, 255, 255, 0.05);
@@ -23,94 +30,161 @@
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             background: var(--bg-dark);
             color: var(--text-primary);
-            overflow-x: hidden;
-        }
-
-        /* Custom Cursor - Modern Trend */
-        .cursor {
-            width: 20px;
-            height: 20px;
-            border: 2px solid var(--accent-primary);
-            border-radius: 50%;
-            position: fixed;
-            pointer-events: none;
-            z-index: 9999;
-            transition: all 0.1s ease;
-            mix-blend-mode: difference;
-        }
-
-        .cursor-follower {
-            width: 40px;
-            height: 40px;
-            background: rgba(0, 212, 255, 0.1);
-            border-radius: 50%;
-            position: fixed;
-            pointer-events: none;
-            z-index: 9998;
-            transition: all 0.3s ease;
-        }
-
-        /* Glassmorphism Navigation - 2025 Trend */
-        nav {
-            position: fixed;
-            top: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 1000;
-            background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--border);
-            border-radius: 100px;
-            padding: 8px;
-            width: 90%;
-            max-width: 1200px;
-        }
-
-        .nav-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 20px;
-        }
-
-        .logo {
-            display: block;
-            transition: transform 0.3s ease;
-        }
-
-        .logo img {
-            height: 100px;
-            width: auto;
-            filter: brightness(1.2);
-        }
-
-        .logo:hover {
-            transform: scale(1.05);
-        }
-
-        .nav-menu {
-            display: flex;
-            list-style: none;
-            gap: 40px;
-            align-items: center;
-        }
-
-        .nav-menu a:not(.nav-cta) {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 16px;
-            font-weight: 500;
-            transition: all 0.3s ease;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow: hidden;
+            height: 100vh;
             position: relative;
         }
 
-        .nav-menu a:not(.nav-cta)::after {
+        /* Animated Background */
+        .background-animation {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            background:
+                linear-gradient(180deg, rgba(10, 10, 15, 0.9) 0%, rgba(10, 10, 15, 0.7) 50%, rgba(10, 10, 15, 0.9) 100%),
+                url('ridge-mountains.jpg') center/cover;
+        }
+
+        .grid-overlay {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(0, 212, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 212, 255, 0.02) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: grid-move 10s linear infinite;
+        }
+
+        @keyframes grid-move {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            100% {
+                transform: translate(50px, 50px);
+            }
+        }
+
+        /* Floating Particles */
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--accent-glow);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float-up 15s infinite linear;
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.3;
+            }
+
+            90% {
+                opacity: 0.3;
+            }
+
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+
+            50% {
+                transform: scale(1.1);
+                opacity: 0.2;
+            }
+        }
+
+        @keyframes matrix-rain {
+            0% {
+                transform: translateY(0);
+            }
+
+            100% {
+                transform: translateY(100px);
+            }
+        }
+
+        /* Main Container */
+        .main-container {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            z-index: 1;
+        }
+
+        /* Experimental Navigation */
+        .nav-wrapper {
+            position: fixed;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(20, 20, 32, 0.8);
+            backdrop-filter: blur(20px);
+            padding: 12px 20px;
+            border-radius: 50px;
+            border: 1px solid var(--border);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            width: 90%;
+            max-width: 750px;
+        }
+
+        .logo {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 16px;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-link::after {
             content: '';
             position: absolute;
-            bottom: -5px;
+            bottom: 0;
             left: 0;
             width: 0;
             height: 2px;
@@ -118,511 +192,826 @@
             transition: width 0.3s ease;
         }
 
-        .nav-menu a:not(.nav-cta):hover {
+        .nav-link:hover {
             color: var(--text-primary);
         }
 
-        .nav-menu a:not(.nav-cta):hover::after {
+        .nav-link:hover::after {
             width: 100%;
         }
 
-        /* Gradient Button with Glow */
+        .nav-link.active {
+            color: var(--accent-primary);
+        }
+
+        .nav-link.active::after {
+            width: 100%;
+        }
+
         .nav-cta {
             background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
             color: white;
-            padding: 14px 32px;
-            border-radius: 50px;
+            padding: 10px 20px;
+            border-radius: 10px;
             text-decoration: none;
             font-weight: 600;
+            font-size: 14px;
             transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .nav-cta::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, var(--accent-secondary), var(--accent-primary));
-            opacity: 0;
-            transition: opacity 0.3s ease;
+            border: 1px solid transparent;
         }
 
         .nav-cta:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 40px rgba(0, 212, 255, 0.3);
+            background: transparent;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
         }
 
-        .nav-cta:hover::before {
-            opacity: 1;
-        }
-
-        .nav-cta span {
+        /* Slider Container */
+        .slider-container {
             position: relative;
-            z-index: 1;
+            height: calc(100vh - 120px);
+            width: 100%;
+            margin-top: 120px;
+            overflow: hidden;
         }
 
-        /* Hero with Animated Gradient Mesh - 2025 Trend */
-        .hero {
-            min-height: 100vh;
+        .slides-wrapper {
+            display: flex;
+            height: 100%;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .slide {
+            min-width: 100%;
+            height: 100%;
             display: flex;
             align-items: center;
             justify-content: center;
+            padding: 40px;
             position: relative;
-            padding: 150px 20px 80px;
-            background: var(--bg-gradient);
         }
 
-        /* Animated Gradient Orbs */
-        .gradient-bg {
-            position: absolute;
+        .slide-content {
+            max-width: 1200px;
             width: 100%;
-            height: 100%;
-            overflow: hidden;
-            top: 0;
-            left: 0;
+            animation: slideIn 1s ease;
         }
 
-        .gradient-orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(100px);
-            animation: float 20s infinite;
-        }
-
-        .orb1 {
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, var(--accent-primary), transparent);
-            top: -300px;
-            right: -200px;
-            opacity: 0.3;
-        }
-
-        .orb2 {
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, var(--accent-secondary), transparent);
-            bottom: -250px;
-            left: -200px;
-            opacity: 0.3;
-            animation-delay: 10s;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translate(0, 0) rotate(0deg); }
-            33% { transform: translate(30px, -30px) rotate(120deg); }
-            66% { transform: translate(-20px, 20px) rotate(240deg); }
-        }
-
-        .hero-content {
-            max-width: 900px;
+        .slide-content.hero-slide {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
             text-align: center;
-            position: relative;
-            z-index: 1;
         }
 
-        /* Bold Typography - 2025 Trend */
-        .hero h1 {
-            font-size: clamp(48px, 7vw, 88px);
-            font-weight: 700;
-            line-height: 1;
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Glass Cards */
+        .glass-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            text-align: center;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Hero Slide */
+        .hero-slide {
+            text-align: center;
+            width: 100%;
+        }
+
+        .hero-title {
+            font-size: clamp(48px, 8vw, 90px);
+            font-weight: 800;
+            line-height: 1.1;
             margin-bottom: 30px;
-            background: linear-gradient(135deg, #ffffff, var(--accent-primary));
+            background: linear-gradient(135deg, #ffffff, #00d4ff);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
+            letter-spacing: -0.03em;
+            text-align: center;
+            width: 100%;
         }
 
-        .hero-description {
+        .hero-subtitle {
             font-size: 20px;
-            line-height: 1.6;
             color: var(--text-muted);
-            margin-bottom: 50px;
+            line-height: 1.6;
+            margin-bottom: 40px;
             max-width: 700px;
             margin-left: auto;
             margin-right: auto;
         }
 
-        /* Interactive Button Group */
-        .button-group {
-            display: flex;
-            gap: 20px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
         .cta-button {
-            padding: 18px 40px;
+            display: inline-block;
+            padding: 16px 40px;
             background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
             color: white;
             text-decoration: none;
-            font-size: 17px;
+            border-radius: 12px;
             font-weight: 600;
-            border-radius: 60px;
+            font-size: 16px;
             transition: all 0.3s ease;
             position: relative;
             overflow: hidden;
-            display: inline-block;
-            border: none;
-            cursor: pointer;
+            border: 2px solid transparent;
         }
 
-        .cta-button::after {
-            content: '→';
-            margin-left: 10px;
-            transition: transform 0.3s ease;
-            display: inline-block;
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .cta-button:hover::before {
+            width: 300px;
+            height: 300px;
         }
 
         .cta-button:hover {
-            transform: scale(1.05);
-            box-shadow: 0 20px 50px rgba(0, 212, 255, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.3);
         }
 
-        .cta-button:hover::after {
-            transform: translateX(5px);
-        }
+        /* Remove content-grid class entirely */
 
-        /* Bento Grid Layout - 2025 Trend */
-        .bento-section {
-            padding: 120px 40px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .bento-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 24px;
-            margin-top: 60px;
-        }
-
-        .bento-item {
-            background: var(--glass);
-            backdrop-filter: blur(10px);
+        .feature-card {
+            background: rgba(255, 255, 255, 0.03);
             border: 1px solid var(--border);
-            border-radius: 24px;
-            padding: 40px;
+            border-radius: 16px;
+            padding: 30px;
             transition: all 0.3s ease;
             position: relative;
             overflow: hidden;
+            text-align: center;
         }
 
-        .bento-item::before {
+        .feature-card::after {
             content: '';
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, transparent, rgba(0, 212, 255, 0.1));
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-primary), transparent);
+            animation: scan 3s linear infinite;
             opacity: 0;
-            transition: opacity 0.3s ease;
         }
 
-        .bento-item:hover {
-            transform: translateY(-5px);
-            border-color: var(--accent-primary);
-        }
-
-        .bento-item:hover::before {
+        .feature-card:hover::after {
             opacity: 1;
         }
 
-        .bento-large {
-            grid-column: span 2;
-            grid-row: span 2;
+        @keyframes scan {
+            0% {
+                transform: translateX(-100%);
+            }
+
+            100% {
+                transform: translateX(100%);
+            }
         }
 
-        .bento-wide {
-            grid-column: span 2;
+        .feature-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--accent-primary);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
         }
 
-        .bento-full {
-            grid-column: span 4;
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin: 0 auto 20px auto;
         }
 
-        /* Content Styles */
         h2 {
             font-size: 48px;
             font-weight: 700;
             margin-bottom: 30px;
-            background: linear-gradient(135deg, #ffffff, var(--accent-primary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            letter-spacing: -0.02em;
         }
 
         h3 {
-            font-size: 32px;
+            font-size: 24px;
             font-weight: 600;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
+            letter-spacing: -0.01em;
         }
 
         p {
             font-size: 16px;
             line-height: 1.7;
             color: var(--text-muted);
-            margin-bottom: 20px;
         }
 
-        .emphasis {
-            font-size: 20px;
-            font-style: italic;
+        .highlight-text {
             color: var(--accent-primary);
-            margin: 30px 0;
-            line-height: 1.6;
+            font-weight: 600;
         }
 
-        .quote-box {
-            padding: 30px;
-            border-left: 3px solid var(--accent-primary);
-            background: rgba(0, 212, 255, 0.05);
-            border-radius: 0 12px 12px 0;
-            font-style: italic;
-            font-size: 18px;
-            margin: 30px 0;
-        }
-
-        /* Feature List with Icons */
-        .features-list {
-            list-style: none;
-            margin-top: 30px;
-        }
-
-        .features-list li {
-            padding: 15px 0;
+        /* Side Navigation Indicators */
+        .side-nav {
+            position: fixed;
+            right: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
             display: flex;
-            align-items: center;
-            font-size: 16px;
-            color: var(--text-muted);
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .side-nav-item {
+            width: 3px;
+            height: 30px;
+            background: var(--border);
+            cursor: pointer;
             transition: all 0.3s ease;
+            position: relative;
         }
 
-        .features-list li:hover {
-            color: var(--text-primary);
-            transform: translateX(10px);
+        .side-nav-item.active {
+            height: 60px;
+            background: linear-gradient(180deg, var(--accent-primary), var(--accent-secondary));
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
         }
 
-        .features-list li::before {
-            content: '→';
-            color: var(--accent-primary);
-            font-weight: bold;
-            margin-right: 15px;
-            font-size: 20px;
+        .side-nav-item::before {
+            content: attr(data-section);
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 12px;
+            color: var(--text-muted);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            white-space: nowrap;
         }
 
-        /* 3D Card Effect */
-        .card-3d {
-            transform-style: preserve-3d;
-            transition: transform 0.6s;
-        }
-
-        .card-3d:hover {
-            transform: rotateY(5deg) rotateX(-5deg);
-        }
-
-        /* Footer */
-        footer {
-            padding: 80px 20px;
-            background: var(--bg-gradient);
-            border-top: 1px solid var(--border);
-            text-align: center;
-        }
-
-        .footer-content {
-            max-width: 800px;
-            margin: 0 auto;
+        .side-nav-item:hover::before {
+            opacity: 1;
         }
 
         /* Responsive */
-        @media (max-width: 1024px) {
-            .bento-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .bento-large,
-            .bento-wide,
-            .bento-tall,
-            .bento-small {
-                grid-column: span 1;
-                grid-row: span 1;
-            }
-        }
-
         @media (max-width: 768px) {
-            nav {
-                width: 95%;
-                border-radius: 20px;
+            .nav-wrapper {
+                padding: 10px 20px;
+                gap: 15px;
             }
 
-            .logo img {
-                height: 70px;
-            }
-
-            .nav-menu {
+            .nav-dots {
                 display: none;
             }
 
-            .hero h1 {
-                font-size: 48px;
+            .side-nav {
+                display: none;
             }
 
-            .bento-grid {
+            .hero-title {
+                font-size: 42px;
+            }
+
+            .content-grid {
                 grid-template-columns: 1fr;
             }
         }
     </style>
 </head>
+
 <body>
-    <!-- No Custom Cursor -->
+    <!-- Animated Background -->
+    <div class="background-animation">
+        <div class="grid-overlay"></div>
+        <!-- Floating Particles -->
+        <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+        <div class="particle" style="left: 20%; animation-delay: 2s;"></div>
+        <div class="particle" style="left: 30%; animation-delay: 4s;"></div>
+        <div class="particle" style="left: 40%; animation-delay: 6s;"></div>
+        <div class="particle" style="left: 50%; animation-delay: 8s;"></div>
+        <div class="particle" style="left: 60%; animation-delay: 10s;"></div>
+        <div class="particle" style="left: 70%; animation-delay: 12s;"></div>
+        <div class="particle" style="left: 80%; animation-delay: 14s;"></div>
+        <div class="particle" style="left: 90%; animation-delay: 16s;"></div>
+    </div>
 
-    <!-- Glassmorphic Navigation -->
-    <nav>
-        <div class="nav-container">
-            <a href="#" class="logo">
-                <img src="NewColorAdjustments-FINAL-large.png" alt="Ridge Creek Associates">
-            </a>
-            <ul class="nav-menu">
-                <li><a href="#who">Who We Help</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#different">Why We're Different</a></li>
-                <li><a href="#contact" class="nav-cta"><span>Start a Confidential Conversation</span></a></li>
-            </ul>
-        </div>
-    </nav>
+    <!-- Logo Watermark (Option) - Uncomment to use on all slides -->
+    <!-- <div class="logo-watermark">
+        <img src="ridge-creek-logo.png" alt="Ridge Creek Associates">
+    </div> -->
 
-    <!-- Hero Section with Animated Gradient -->
-    <section class="hero">
-        <div class="gradient-bg">
-            <div class="gradient-orb orb1"></div>
-            <div class="gradient-orb orb2"></div>
-        </div>
-        <div class="hero-content">
-            <h1>Built for Advisors. Focused on You.</h1>
-            <p class="hero-description">
-                We help advisors navigate change — mergers, leadership shifts, firm policies — and find the right firm quietly, strategically, and with no pressure. You've spent years building your book of business and cultivating clients. You deserve a firm that fits you.
-            </p>
-            <div class="button-group">
-                <button class="cta-button" onclick="openScheduler()">Start a Confidential Conversation</button>
+    <div class="main-container">
+        <!-- Experimental Navigation -->
+        <nav class="nav-wrapper">
+            <div class="logo">RCA</div>
+            <div class="nav-links">
+                <a class="nav-link active" onclick="goToSlide(0)">Home</a>
+                <a class="nav-link" onclick="goToSlide(1)">Who We Help</a>
+                <a class="nav-link" onclick="goToSlide(2)">About</a>
+                <a class="nav-link" onclick="goToSlide(3)">Why Different</a>
+                <a class="nav-link" onclick="goToSlide(4)">Process</a>
             </div>
-        </div>
-    </section>
+            <a href="#" class="nav-cta" onclick="openScheduler()">Start Conversation</a>
+        </nav>
 
-    <!-- Bento Grid Layout -->
-    <section class="bento-section">
-        <div class="bento-grid" id="who">
-            <!-- Who We Help - Full Width -->
-            <div class="bento-item bento-full">
-                <h2>Who We Help</h2>
-                <p>
-                    If you're navigating a merger, a firm acquisition, or internal changes that affect your business, you're not alone. We've helped advisors at wirehouses, RIAs, OSJs, and hybrid firms protect what matters most: their clients, their payouts, and their independence.
-                </p>
-                <p>
-                    We work best with financial advisors who are thinking ahead, even if they're not planning a move yet. Whether you're looking for more stability, more control, or simply a better fit, we'll help you make the next step with confidence.
-                </p>
-                <div class="quote-box">
-                    "The most successful moves often happen during disruption. We'll help you explore your options quietly, strategically, and without regret."
+        <!-- Side Navigation -->
+        <div class="side-nav">
+            <div class="side-nav-item active" data-section="Intro" onclick="goToSlide(0)"></div>
+            <div class="side-nav-item" data-section="Who" onclick="goToSlide(1)"></div>
+            <div class="side-nav-item" data-section="About" onclick="goToSlide(2)"></div>
+            <div class="side-nav-item" data-section="Different" onclick="goToSlide(3)"></div>
+            <div class="side-nav-item" data-section="Process" onclick="goToSlide(4)"></div>
+        </div>
+
+        <!-- Slider Container -->
+        <div class="slider-container">
+            <div class="slides-wrapper" id="slidesWrapper">
+                <!-- Slide 1: Hero -->
+                <div class="slide">
+                    <div class="slide-content hero-slide">
+                        <!-- Ridge Creek Logo at TOP -->
+                        <div style="margin-bottom: 40px;">
+                            <img src="ridge-creek-logo.png" alt="Ridge Creek Associates"
+                                style="max-width: 400px; height: auto;">
+                        </div>
+                        <h1 class="hero-title">Built for Advisors.<br>Focused on You.</h1>
+                        <p class="hero-subtitle">
+                            Based in Tennessee's Smoky Mountain foothills, we help advisors navigate change with
+                            confidence.
+                            Mergers, acquisitions, policy shifts — we'll guide you to the right firm quietly and
+                            strategically.
+                        </p>
+                        <a href="#" class="cta-button" onclick="openScheduler()">
+                            Start Your Journey →
+                        </a>
+                        <!-- Location indicator -->
+                        <div
+                            style="position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); font-size: 13px; color: var(--text-muted); opacity: 0.6;">
+                            📍 Fayetteville, TN • 📞 (931) 251-5911
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2: Who We Help -->
+                <div class="slide">
+                    <div class="slide-content">
+                        <div class="glass-card">
+                            <h2 style="text-align: center; margin-bottom: 20px;">Who We Help</h2>
+                            <p
+                                style="font-size: 18px; margin-bottom: 40px; text-align: center; max-width: 800px; margin-left: auto; margin-right: auto;">
+                                Navigating disruption? You're not alone. We've helped advisors at
+                                <span class="highlight-text">wirehouses, RIAs, OSJs, and hybrid firms</span>
+                                protect what matters most.
+                            </p>
+                            <div
+                                style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; max-width: 1000px; margin: 0 auto;">
+                                <div class="feature-card">
+                                    <div class="feature-icon">🎯</div>
+                                    <h3>Strategic Moves</h3>
+                                    <p>Whether you're planning ahead or facing immediate change, we help you make the
+                                        right move.</p>
+                                </div>
+                                <div class="feature-card">
+                                    <div class="feature-icon">🛡️</div>
+                                    <h3>Protect Your Book</h3>
+                                    <p>Your clients, payouts, and independence are our priority throughout the
+                                        transition.</p>
+                                </div>
+                                <div class="feature-card">
+                                    <div class="feature-icon">🤝</div>
+                                    <h3>Confidential Process</h3>
+                                    <p>Explore options quietly without disrupting your current business or alerting
+                                        competitors.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3: About -->
+                <div class="slide">
+                    <div class="slide-content">
+                        <div class="glass-card">
+                            <h2 style="text-align: center; margin-bottom: 20px;">About Ridge Creek Associates</h2>
+                            <p
+                                style="font-size: 20px; color: var(--accent-primary); margin-bottom: 30px; text-align: center;">
+                                Family owned and operated business in the Southern foothills of the Smoky Mountains
+                            </p>
+                            <p
+                                style="text-align: center; margin-bottom: 40px; font-style: italic; color: var(--text-muted);">
+                                "We believe being respectful toward people is the most important factor in business.
+                                What we say, how we act, and our attitude concerning others reflect our desire to treat
+                                people right."
+                            </p>
+                            <div
+                                style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; max-width: 1000px; margin: 0 auto;">
+                                <div class="feature-card">
+                                    <div class="feature-icon">👨‍👩‍👧‍👦</div>
+                                    <h3>Family-Run Team</h3>
+                                    <p>15+ years helping financial advisors make confident moves with Tennessee values.
+                                    </p>
+                                </div>
+                                <div class="feature-card">
+                                    <div class="feature-icon">🎯</div>
+                                    <h3>Perfect Match</h3>
+                                    <p>We focus on finding the right platform for your book of business.</p>
+                                </div>
+                                <div class="feature-card">
+                                    <div class="feature-icon">💼</div>
+                                    <h3>Industry Expertise</h3>
+                                    <p>Banking, wirehouse, independent, OSJ, hybrid, and full RIA — we know every
+                                        corner.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 4: Why Different -->
+                <div class="slide">
+                    <div class="slide-content">
+                        <div class="glass-card">
+                            <h2 style="text-align: center; margin-bottom: 20px;">Why We're Different</h2>
+                            <p
+                                style="font-size: 18px; margin-bottom: 40px; text-align: center; max-width: 700px; margin-left: auto; margin-right: auto;">
+                                We don't waste your time. Our matrix process filters thousands of firms to find your
+                                perfect matches.
+                            </p>
+                            <div
+                                style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 900px; margin: 0 auto;">
+                                <div class="feature-card" style="padding: 20px;">
+                                    <div class="feature-icon"
+                                        style="width: 40px; height: 40px; font-size: 20px; margin: 0 auto 15px;">⏰</div>
+                                    <h3 style="font-size: 18px;">20+ Years</h3>
+                                    <p style="font-size: 14px;">Decades of experience</p>
+                                </div>
+                                <div class="feature-card" style="padding: 20px;">
+                                    <div class="feature-icon"
+                                        style="width: 40px; height: 40px; font-size: 20px; margin: 0 auto 15px;">💎
+                                    </div>
+                                    <h3 style="font-size: 18px;">100% Free</h3>
+                                    <p style="font-size: 14px;">No hidden costs</p>
+                                </div>
+                                <div class="feature-card" style="padding: 20px;">
+                                    <div class="feature-icon"
+                                        style="width: 40px; height: 40px; font-size: 20px; margin: 0 auto 15px;">🎯
+                                    </div>
+                                    <h3 style="font-size: 18px;">White-Glove</h3>
+                                    <p style="font-size: 14px;">Personalized service</p>
+                                </div>
+                                <div class="feature-card" style="padding: 20px;">
+                                    <div class="feature-icon"
+                                        style="width: 40px; height: 40px; font-size: 20px; margin: 0 auto 15px;">💰
+                                    </div>
+                                    <h3 style="font-size: 18px;">Maximize Value</h3>
+                                    <p style="font-size: 14px;">Best payouts</p>
+                                </div>
+                                <div class="feature-card" style="padding: 20px;">
+                                    <div class="feature-icon"
+                                        style="width: 40px; height: 40px; font-size: 20px; margin: 0 auto 15px;">🔍
+                                    </div>
+                                    <h3 style="font-size: 18px;">True Matches</h3>
+                                    <p style="font-size: 14px;">Perfect firm fits</p>
+                                </div>
+                                <div class="feature-card" style="padding: 20px;">
+                                    <div class="feature-icon"
+                                        style="width: 40px; height: 40px; font-size: 20px; margin: 0 auto 15px;">🚀
+                                    </div>
+                                    <h3 style="font-size: 18px;">Efficient</h3>
+                                    <p style="font-size: 14px;">Better results, less time</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 5: Process -->
+                <div class="slide">
+                    <div class="slide-content">
+                        <div class="glass-card" style="text-align: center; position: relative;">
+                            <!-- Matrix Digital Rain Background -->
+                            <div
+                                style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; opacity: 0.1; pointer-events: none;">
+                                <div
+                                    style="position: absolute; width: 100%; height: 100%; background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 212, 255, 0.1) 2px, rgba(0, 212, 255, 0.1) 4px); animation: matrix-rain 20s linear infinite;">
+                                </div>
+                                <div
+                                    style="position: absolute; width: 100%; height: 100%; background: repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(124, 58, 237, 0.05) 2px, rgba(124, 58, 237, 0.05) 4px); animation: matrix-rain 15s linear infinite reverse;">
+                                </div>
+                            </div>
+
+                            <h2 style="position: relative; z-index: 1;">Our Process</h2>
+                            <p
+                                style="font-size: 20px; margin-bottom: 50px; max-width: 600px; margin-left: auto; margin-right: auto; position: relative; z-index: 1;">
+                                We start broad, add your goals and book details, and quickly narrow to the few firms
+                                where
+                                you're most likely to thrive.
+                            </p>
+
+                            <!-- Enhanced Matrix Process Flow -->
+                            <div style="position: relative; padding: 80px 0;">
+                                <!-- Animated Connection Network -->
+                                <svg style="position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 700px; height: 250px; z-index: 0;"
+                                    viewBox="0 0 700 250">
+                                    <defs>
+                                        <linearGradient id="matrixGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                            <stop offset="0%" style="stop-color:#00d4ff;stop-opacity:0" />
+                                            <stop offset="50%" style="stop-color:#00d4ff;stop-opacity:1" />
+                                            <stop offset="100%" style="stop-color:#7c3aed;stop-opacity:0" />
+                                        </linearGradient>
+                                        <filter id="glow">
+                                            <feGaussianBlur stdDeviation="4" result="coloredBlur" />
+                                            <feMerge>
+                                                <feMergeNode in="coloredBlur" />
+                                                <feMergeNode in="SourceGraphic" />
+                                            </feMerge>
+                                        </filter>
+                                    </defs>
+
+                                    <!-- Main connection line -->
+                                    <path d="M 100 125 L 350 125 L 600 125" stroke="url(#matrixGradient)"
+                                        stroke-width="3" fill="none" filter="url(#glow)">
+                                        <animate attributeName="stroke-width" values="3;5;3" dur="2s"
+                                            repeatCount="indefinite" />
+                                    </path>
+
+                                    <!-- Data flow particles -->
+                                    <circle r="4" fill="#00d4ff" filter="url(#glow)">
+                                        <animateMotion path="M 100 125 L 350 125 L 600 125" dur="3s"
+                                            repeatCount="indefinite" />
+                                        <animate attributeName="opacity" values="0;1;1;0" dur="3s"
+                                            repeatCount="indefinite" />
+                                    </circle>
+                                    <circle r="4" fill="#7c3aed" filter="url(#glow)">
+                                        <animateMotion path="M 100 125 L 350 125 L 600 125" dur="3s" begin="1s"
+                                            repeatCount="indefinite" />
+                                        <animate attributeName="opacity" values="0;1;1;0" dur="3s" begin="1s"
+                                            repeatCount="indefinite" />
+                                    </circle>
+                                    <circle r="4" fill="#00ffff" filter="url(#glow)">
+                                        <animateMotion path="M 100 125 L 350 125 L 600 125" dur="3s" begin="2s"
+                                            repeatCount="indefinite" />
+                                        <animate attributeName="opacity" values="0;1;1;0" dur="3s" begin="2s"
+                                            repeatCount="indefinite" />
+                                    </circle>
+
+                                    <!-- Secondary connection paths -->
+                                    <path d="M 100 125 Q 225 50 350 125" stroke="rgba(0, 212, 255, 0.3)"
+                                        stroke-width="1" fill="none" stroke-dasharray="5,5">
+                                        <animate attributeName="stroke-dashoffset" from="0" to="-10" dur="1s"
+                                            repeatCount="indefinite" />
+                                    </path>
+                                    <path d="M 350 125 Q 475 200 600 125" stroke="rgba(124, 58, 237, 0.3)"
+                                        stroke-width="1" fill="none" stroke-dasharray="5,5">
+                                        <animate attributeName="stroke-dashoffset" from="0" to="-10" dur="1s"
+                                            repeatCount="indefinite" />
+                                    </path>
+                                </svg>
+
+                                <!-- Process Steps with Matrix Style -->
+                                <div
+                                    style="display: flex; justify-content: center; gap: 120px; position: relative; z-index: 1;">
+                                    <!-- Step 1: Discovery -->
+                                    <div style="position: relative;">
+                                        <div style="position: relative; width: 140px; height: 140px;">
+                                            <!-- Outer rotating ring -->
+                                            <div
+                                                style="position: absolute; width: 100%; height: 100%; border: 2px solid rgba(0, 212, 255, 0.3); border-radius: 50%; animation: rotate 10s linear infinite;">
+                                            </div>
+                                            <div
+                                                style="position: absolute; width: 100%; height: 100%; border: 2px solid rgba(124, 58, 237, 0.3); border-radius: 50%; animation: rotate -8s linear infinite;">
+                                            </div>
+
+                                            <!-- Core diamond -->
+                                            <div
+                                                style="position: absolute; top: 20px; left: 20px; width: 100px; height: 100px; background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(124, 58, 237, 0.2)); border: 2px solid var(--accent-primary); transform: rotate(45deg); display: flex; align-items: center; justify-content: center;">
+                                                <div
+                                                    style="transform: rotate(-45deg); font-size: 36px; font-weight: 700; background: linear-gradient(135deg, #00d4ff, #7c3aed); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                                                    1</div>
+                                            </div>
+
+                                            <!-- Pulse effect -->
+                                            <div
+                                                style="position: absolute; top: 20px; left: 20px; width: 100px; height: 100px; border: 1px solid var(--accent-primary); transform: rotate(45deg); animation: pulse 2s infinite;">
+                                            </div>
+                                        </div>
+                                        <h3 style="margin-top: 20px;">Discovery</h3>
+                                        <p style="font-size: 14px; color: var(--text-muted);">Understand your goals</p>
+
+                                        <!-- Matrix code effect -->
+                                        <div
+                                            style="position: absolute; top: -30px; left: -40px; font-family: monospace; font-size: 10px; color: rgba(0, 212, 255, 0.3); animation: float-up 5s infinite;">
+                                            01001000
+                                        </div>
+                                    </div>
+
+                                    <!-- Step 2: Analysis -->
+                                    <div style="position: relative;">
+                                        <div style="position: relative; width: 140px; height: 140px;">
+                                            <!-- Outer rotating ring -->
+                                            <div
+                                                style="position: absolute; width: 100%; height: 100%; border: 2px solid rgba(0, 212, 255, 0.3); border-radius: 50%; animation: rotate 10s linear infinite; animation-delay: 0.5s;">
+                                            </div>
+                                            <div
+                                                style="position: absolute; width: 100%; height: 100%; border: 2px solid rgba(124, 58, 237, 0.3); border-radius: 50%; animation: rotate -8s linear infinite; animation-delay: 0.5s;">
+                                            </div>
+
+                                            <!-- Core diamond -->
+                                            <div
+                                                style="position: absolute; top: 20px; left: 20px; width: 100px; height: 100px; background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(124, 58, 237, 0.2)); border: 2px solid var(--accent-primary); transform: rotate(45deg); display: flex; align-items: center; justify-content: center;">
+                                                <div
+                                                    style="transform: rotate(-45deg); font-size: 36px; font-weight: 700; background: linear-gradient(135deg, #00d4ff, #7c3aed); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                                                    2</div>
+                                            </div>
+
+                                            <!-- Pulse effect -->
+                                            <div
+                                                style="position: absolute; top: 20px; left: 20px; width: 100px; height: 100px; border: 1px solid var(--accent-primary); transform: rotate(45deg); animation: pulse 2s infinite 0.5s;">
+                                            </div>
+                                        </div>
+                                        <h3 style="margin-top: 20px;">Analysis</h3>
+                                        <p style="font-size: 14px; color: var(--text-muted);">Filter the market</p>
+
+                                        <!-- Matrix code effect -->
+                                        <div
+                                            style="position: absolute; top: -30px; right: -40px; font-family: monospace; font-size: 10px; color: rgba(124, 58, 237, 0.3); animation: float-up 5s infinite 1.5s;">
+                                            11010110
+                                        </div>
+                                    </div>
+
+                                    <!-- Step 3: Match -->
+                                    <div style="position: relative;">
+                                        <div style="position: relative; width: 140px; height: 140px;">
+                                            <!-- Outer rotating ring -->
+                                            <div
+                                                style="position: absolute; width: 100%; height: 100%; border: 2px solid rgba(0, 212, 255, 0.3); border-radius: 50%; animation: rotate 10s linear infinite; animation-delay: 1s;">
+                                            </div>
+                                            <div
+                                                style="position: absolute; width: 100%; height: 100%; border: 2px solid rgba(124, 58, 237, 0.3); border-radius: 50%; animation: rotate -8s linear infinite; animation-delay: 1s;">
+                                            </div>
+
+                                            <!-- Core diamond -->
+                                            <div
+                                                style="position: absolute; top: 20px; left: 20px; width: 100px; height: 100px; background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(124, 58, 237, 0.2)); border: 2px solid var(--accent-primary); transform: rotate(45deg); display: flex; align-items: center; justify-content: center;">
+                                                <div
+                                                    style="transform: rotate(-45deg); font-size: 36px; font-weight: 700; background: linear-gradient(135deg, #00d4ff, #7c3aed); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                                                    3</div>
+                                            </div>
+
+                                            <!-- Pulse effect -->
+                                            <div
+                                                style="position: absolute; top: 20px; left: 20px; width: 100px; height: 100px; border: 1px solid var(--accent-primary); transform: rotate(45deg); animation: pulse 2s infinite 1s;">
+                                            </div>
+                                        </div>
+                                        <h3 style="margin-top: 20px;">Match</h3>
+                                        <p style="font-size: 14px; color: var(--text-muted);">Find perfect fits</p>
+
+                                        <!-- Matrix code effect -->
+                                        <div
+                                            style="position: absolute; top: -30px; left: -40px; font-family: monospace; font-size: 10px; color: rgba(0, 212, 255, 0.3); animation: float-up 5s infinite 3s;">
+                                            10110011
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <a href="#" class="cta-button" onclick="openScheduler()"
+                                style="position: relative; z-index: 1; margin-top: 30px;">
+                                Start Your Confidential Conversation →
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </div>
-
-            <!-- About Section - Left Half -->
-            <div class="bento-item bento-wide" id="about">
-                <h3>About Ridge Creek Associates</h3>
-                <p class="emphasis">
-                    Our process is built around the advisor's fit, stability, and long-term success, not meeting quotas for contracted firms.
-                </p>
-                <p>
-                    We're a small, family-run team that specializes in helping financial advisors make confident, forward-looking moves. We don't just match you to a seat — we help you identify the right platform, the right technology, and the right culture for your future.
-                </p>
-                <p>
-                    We specialize in every spectrum of the industry; banking, wirehouse independent, OSJ, even hybrid and full RIA's. We've helped advisors like you make high-stakes moves with care, clarity, and confidence.
-                </p>
-            </div>
-
-            <!-- Why Different - Right Half -->
-            <div class="bento-item bento-wide" id="different">
-                <h3>Why We're Different</h3>
-                <p>
-                    We don't waste your time with firms that aren't a fit. Our matrix process filters the market quickly so you only meet with the firms that check your boxes. That means fewer calls, less distraction, and more time focused on your clients.
-                </p>
-                <p>
-                    Our matrix process starts broad and, through our firm relationships, narrows to the few top matches where you'll thrive.
-                </p>
-                <ul class="features-list">
-                    <li>20+ years of experience navigating firm transitions</li>
-                    <li>100% free to you — paid by the firm, never by you</li>
-                    <li>Personalized, white-glove guidance from start to finish</li>
-                    <li>Negotiate with firms to uncover their best offer</li>
-                    <li>Maximize payouts, upfront money, and transitions</li>
-                </ul>
-            </div>
-
-            <!-- Right Fit - Full Width -->
-            <div class="bento-item bento-full">
-                <h3>We Help You Find the Right Fit — Not Just Any Firm</h3>
-                <p>
-                    With thousands of broker dealers in the U.S., we've built strong relationships with a multitude of top firms to give every advisor a true choice of final matches.
-                </p>
-                <p>
-                    We start broad, add your goals and book details, and quickly narrow to the few firms where you're most likely to thrive.
-                </p>
-                <button class="cta-button" onclick="openScheduler()" style="margin-top: 30px;">Start a Confidential Conversation</button>
-            </div>
         </div>
-    </section>
-
-    <!-- Footer -->
-    <footer id="contact">
-        <div class="footer-content">
-            <h3>Ready to explore your options?</h3>
-            <p style="margin: 20px 0;">
-                Start a confidential conversation today. No pressure, no obligations.
-            </p>
-            <button class="cta-button" onclick="openScheduler()">Start a Confidential Conversation</button>
-            <div style="margin-top: 60px; color: var(--text-muted); font-size: 14px;">
-                <p>© 2024 Ridge Creek Associates. All rights reserved.</p>
-                <p style="margin-top: 10px;">100% Confidential | 100% Free to You</p>
-            </div>
-        </div>
-    </footer>
+    </div>
 
     <script>
-        // No custom cursor - removed weird mouse effect
-        
-        // Smooth scrolling
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
+        let currentSlide = 0;
+        const totalSlides = 5;
+
+        function goToSlide(slideIndex) {
+            currentSlide = slideIndex;
+            const slidesWrapper = document.getElementById('slidesWrapper');
+            slidesWrapper.style.transform = `translateX(-${slideIndex * 100}%)`;
+
+            // Update navigation links
+            document.querySelectorAll('.nav-link').forEach((link, index) => {
+                link.classList.toggle('active', index === slideIndex);
             });
+
+            // Update side navigation
+            document.querySelectorAll('.side-nav-item').forEach((item, index) => {
+                item.classList.toggle('active', index === slideIndex);
+            });
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' && currentSlide < totalSlides - 1) {
+                goToSlide(currentSlide + 1);
+            } else if (e.key === 'ArrowLeft' && currentSlide > 0) {
+                goToSlide(currentSlide - 1);
+            }
         });
 
-        // Button functionality
+        // Mouse wheel navigation
+        let isScrolling = false;
+        document.addEventListener('wheel', (e) => {
+            if (!isScrolling) {
+                isScrolling = true;
+
+                if (e.deltaY > 0 && currentSlide < totalSlides - 1) {
+                    goToSlide(currentSlide + 1);
+                } else if (e.deltaY < 0 && currentSlide > 0) {
+                    goToSlide(currentSlide - 1);
+                }
+
+                setTimeout(() => {
+                    isScrolling = false;
+                }, 800);
+            }
+        });
+
+        // Touch support for mobile
+        let touchStartY = 0;
+        let touchEndY = 0;
+
+        document.addEventListener('touchstart', (e) => {
+            touchStartY = e.changedTouches[0].screenY;
+        });
+
+        document.addEventListener('touchend', (e) => {
+            touchEndY = e.changedTouches[0].screenY;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            if (touchStartY - touchEndY > 50 && currentSlide < totalSlides - 1) {
+                goToSlide(currentSlide + 1);
+            }
+            if (touchEndY - touchStartY > 50 && currentSlide > 0) {
+                goToSlide(currentSlide - 1);
+            }
+        }
+
         function openScheduler() {
             alert('This would open your scheduling tool (Calendly, HubSpot, etc.)');
         }
-
-        // Parallax on scroll
-        window.addEventListener('scroll', () => {
-            const scrolled = window.pageYOffset;
-            const orbs = document.querySelectorAll('.gradient-orb');
-            
-            orbs.forEach((orb, index) => {
-                const speed = 0.5 + (index * 0.2);
-                orb.style.transform = `translateY(${scrolled * speed}px)`;
-            });
-        });
     </script>
 </body>
+
 </html>
